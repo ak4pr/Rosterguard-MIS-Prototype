@@ -79,7 +79,7 @@ def seed_database():
     data_dir = ROOT / "data"
     crew_df = pd.read_csv(data_dir / "crew.csv")
     blocks_df = pd.read_csv(data_dir / "duty_blocks.csv")
-    flights_df = pd.read_csv(data_dir / "flights.csv")
+    flights_df = pd.read_csv(data_dir / "flights.csv", dtype={"flight_id": str})
     for _, r in crew_df.iterrows():
         db.session.add(Crew(
             crew_id=str(r.crew_id), role=str(r.role), base=str(r.base),
