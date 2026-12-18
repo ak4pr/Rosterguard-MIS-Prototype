@@ -1,0 +1,7 @@
+
+{% extends "base.html" %}{% block title %}Scenario History | ROSTERGUARD{% endblock %}{% block content %}
+<div class="eyebrow">Decision audit trail</div><h1>Scenario history</h1><p class="sub">Every simulation is stored in the database with its inputs, summary and detailed result snapshot. Reopen runs to compare recovery choices.</p>
+<div class="card" style="padding:0"><div class="table-wrap" style="border:0"><table><thead><tr><th>Run</th><th>Scenario</th><th>Created (UTC)</th><th>Unavailable crew</th><th>Reserve rank</th><th>Delay</th><th>Coverage</th><th>Exposed</th><th></th></tr></thead><tbody>
+{% for s in scenarios %}<tr><td>#{{s.id}}</td><td><b>{{s.name}}</b></td><td>{{s.created_at.strftime('%d %b %Y, %H:%M')}}</td><td>{{ (s.unavailable_json|tojson) if false else s.unavailable_json }}</td><td>{{s.reserve_rank_limit}}</td><td>{{s.delay_minutes}} min</td><td>{{s.covered_flights}}/{{s.scheduled_flights}}</td><td>{% if s.exposed_flights %}<span class="status bad">{{s.exposed_flights}}</span>{% else %}<span class="status ok">0</span>{% endif %}</td><td><a href="{{url_for('scenario_detail',scenario_id=s.id)}}">Open →</a></td></tr>{% else %}<tr><td colspan="9" class="empty">No scenarios have been saved. Run a simulation from the overview page.</td></tr>{% endfor %}
+</tbody></table></div></div><div style="margin-top:16px"><a class="btn" href="{{url_for('index')}}#simulator">＋ Run another scenario</a></div>
+{% endblock %}

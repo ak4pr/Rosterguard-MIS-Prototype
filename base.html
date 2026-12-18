@@ -1,0 +1,13 @@
+
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}ROSTERGUARD{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<div class="shell"><aside class="sidebar"><div class="brand"><div class="brand-mark">✈</div><div><strong>ROSTERGUARD</strong><small>CREW RESILIENCE DSS</small></div></div>
+<div class="nav-label">Workspace</div><nav class="nav">
+<a href="{{ url_for('index') }}" class="{% if request.endpoint=='index' %}active{% endif %}"><span class="ico">▦</span>Overview</a>
+<a href="{{ url_for('index') }}#simulator"><span class="ico">◈</span>Simulator</a>
+<a href="{{ url_for('history') }}" class="{% if request.endpoint in ['history','scenario_detail'] %}active{% endif %}"><span class="ico">◷</span>Scenario history</a>
+<a href="{{ url_for('data_page') }}" class="{% if request.endpoint=='data_page' %}active{% endif %}"><span class="ico">▤</span>Data explorer</a>
+<a href="{{ url_for('about') }}" class="{% if request.endpoint=='about' %}active{% endif %}"><span class="ico">ⓘ</span>MIS & project fit</a>
+</nav><div class="sidebar-foot">ACADEMIC PROTOTYPE<br>Illustrative synthetic records<br>Not an IndiGo operational system</div></aside>
+<div class="main"><header class="topbar"><div class="crumb">IIM Kashipur / Management Information Systems / ROSTERGUARD</div><div class="top-right"><span class="pill">● Demo environment</span><a class="btn small secondary" href="{{ url_for('export_excel') }}">↓ Excel database</a></div></header>
+<main class="content">{% with messages=get_flashed_messages() %}{% if messages %}{% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}{% block content %}{% endblock %}
+<div class="footnote">ROSTERGUARD is a student MIS prototype. All roster and flight records are synthetic. Duty/rest thresholds are illustrative assumptions, not legal FDTL limits. Do not use for real crew rostering or flight-safety decisions.</div></main></div></div></body></html>

@@ -1,0 +1,7 @@
+block_id,base,aircraft_type,report_time,release_time,block_duration_hours,flight_1,flight_2,assigned_captain,assigned_first_officer
+DB-01,DEL,A320,05:00,09:30,4.5,6E-101,6E-102,C-DEL-01,F-DEL-01
+DB-02,DEL,A320,09:00,14:00,5.0,6E-201,6E-202,C-DEL-02,F-DEL-02
+BB-01,BOM,A320,05:30,10:30,5.0,6E-301,6E-302,C-BOM-01,F-BOM-01
+BB-02,BOM,A320,09:30,14:30,5.0,6E-401,6E-402,C-BOM-02,F-BOM-02
+LB-01,BLR,A320,05:00,09:30,4.5,6E-501,6E-502,C-BLR-01,F-BLR-01
+LB-02,BLR,A320,10:00,14:30,4.5,6E-601,6E-602,C-BLR-02,F-BLR-02

@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}{% block title %}Overview | ROSTERGUARD{% endblock %}{% block content %}
+<div class="hero"><div><div class="eyebrow" style="color:#7ec9f2">CREW ROSTER RESILIENCE / DECISION SUPPORT</div><h1>See the disruption before it spreads.</h1><p>Test crew availability shocks, evaluate standby coverage and compare roster recovery scenarios.</p></div><div class="hero-tag">● SYNTHETIC DEMO DATA</div></div>
+<div class="eyebrow">Network snapshot</div><h1 style="font-size:23px">Operational overview</h1><p class="sub">A connected view of crew, duty blocks and flight legs across three illustrative bases.</p>
+<div class="grid metrics">
+<div class="card"><div class="metric-label">SCHEDULED FLIGHTS</div><div class="metric-value">{{ flights_count }}</div><div class="metric-note">Synthetic flight legs in the model</div></div>
+<div class="card"><div class="metric-label">DUTY BLOCKS</div><div class="metric-value">{{ blocks|length }}</div><div class="metric-note">Two flight legs per duty block</div></div>
+<div class="card"><div class="metric-label">CREW RECORDS</div><div class="metric-value">{{ crew|length }}</div><div class="metric-note">{{ active|length }} operating crew + standby pool</div></div>
+<div class="card"><div class="metric-label">SCENARIOS SAVED</div><div class="metric-value">{{ latest|length if latest else 0 }}</div><div class="metric-note">Latest five shown below</div></div>
+</div>
+<div class="grid two">
+<div class="card"><div class="section-head" style="margin-top:0"><h2>Flight coverage by base</h2><span class="status neutral">Baseline roster</span></div>
+{% for base_name, count in [('DEL',4),('BOM',4),('BLR',4)] %}
+<div style="margin:17px 0"><div class="kpi-row" style="justify-content:space-between"><b>{{ base_name }}</b><span class="muted">{{ count }} scheduled flights · 100% baseline</span></div><div class="bar green" style="margin-top:8px"><span style="width:100%"></span></div></div>{% endfor %}
+<div class="callout">Baseline coverage is a property of this synthetic dataset. Run a scenario below to see how the model responds when assigned crew become unavailable.</div></div>
+<div class="card"><div class="section-head" style="margin-top:0"><h2>Decision workflow</h2><span class="status ok">5 steps</span></div>
+{% for n,t,d in [('01','Detect','Identify unavailable assigned crew.'),('02','Check','Match role, base and aircraft qualification.'),('03','Validate','Apply selected rest and duty assumptions.'),('04','Recover','Allocate eligible standby crew once.'),('05','Review','Flag uncovered blocks for human review.') ] %}
+<div class="kpi-row" style="margin:13px 0"><div style="width:28px;height:28px;border-radius:8px;background:#eaf3fa;color:#1a679e;display:grid;place-items:center;font-weight:800;font-size:10px">{{n}}</div><div><b>{{t}}</b><div class="muted" style="font-size:11px;margin-top:3px">{{d}}</div></div></div>{% endfor %}</div></div>
+<div class="section-head"><div><div class="eyebrow">What-if analysis</div><h2>Run a resilience simulation</h2></div><span class="status neutral">Decision support</span></div>
+<div class="card" id="simulator"><form method="post" action="{{ url_for('run_simulation') }}">
+<div class="form-grid">
+<div class="field"><label>SCENARIO NAME</label><input name="scenario_name" value="Crew availability stress test" maxlength="100"></div>
+<div class="field"><label>STANDBY AVAILABILITY (RESERVE RANK)</label><select name="reserve_rank_limit"><option value="0">0 · No standby available</option><option value="1" selected>1 · First standby per role/base</option><option value="2">2 · First and second standby per role/base</option></select><small>Reserve crew can be deployed only once per simulation.</small></div>
+<div class="field"><label>ADDITIONAL DELAY ON AFFECTED BLOCKS (MINUTES)</label><input type="number" name="delay_minutes" min="0" max="240" step="15" value="30"><small>Illustrative delay assumption, not an operational forecast.</small></div>
+<div class="field"><label>ILLUSTRATIVE DUTY THRESHOLD (HOURS)</label><input type="number" name="max_duty_hours" min="6" max="12" step=".5" value="8"><small>Configurable model parameter; not a DGCA legal limit.</small></div>
+<div class="field"><label>ILLUSTRATIVE MINIMUM PRIOR REST (HOURS)</label><input type="number" name="min_rest_hours" min="8" max="14" step=".5" value="10"><small>Configurable model parameter; not a DGCA legal limit.</small></div>
+</div>
+<div class="section-head"><div><h3>Mark operating crew unavailable</h3><div class="muted" style="font-size:11px">Choose one or more assigned crew members to simulate an availability shock.</div></div><span class="status neutral">{{ active|length }} operating crew</span></div>
+<div class="crew-picker">{% for c in active %}<label class="crew-option"><input type="checkbox" name="unavailable" value="{{ c.crew_id }}"><span><b>{{ c.crew_id }}</b><br><span class="muted">{{ c.role }} · {{ c.base }}</span></span></label>{% endfor %}</div>
+<div class="split" style="margin-top:20px"><button class="btn" type="submit">▶ Run & save simulation</button><a class="btn outline" href="{{ url_for('export_excel') }}">↓ Download Excel database</a></div>
+</form></div>
+<div class="section-head"><h2>Recent saved scenarios</h2><a href="{{ url_for('history') }}">View all →</a></div>
+<div class="card" style="padding:0"><div class="table-wrap" style="border:0"><table><thead><tr><th>Scenario</th><th>Created</th><th>Affected blocks</th><th>Covered flights</th><th>Exposed</th><th></th></tr></thead><tbody>
+{% for s in latest %}<tr><td><b>{{ s.name }}</b></td><td>{{ s.created_at.strftime('%d %b %Y, %H:%M') }} UTC</td><td>{{ s.affected_blocks }}</td><td>{{ s.covered_flights }}/{{ s.scheduled_flights }}</td><td>{% if s.exposed_flights %}<span class="status bad">{{ s.exposed_flights }}</span>{% else %}<span class="status ok">0</span>{% endif %}</td><td><a href="{{ url_for('scenario_detail',scenario_id=s.id) }}">Open →</a></td></tr>{% else %}<tr><td colspan="6" class="empty">No saved scenarios yet. Run your first simulation above.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

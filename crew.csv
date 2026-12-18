@@ -1,0 +1,25 @@
+crew_id,role,base,aircraft_type,is_reserve,reserve_rank,prior_rest_hours,duty_hours_used,qualified
+C-DEL-01,Captain,DEL,A320,False,0,12.0,0.0,True
+C-DEL-02,Captain,DEL,A320,False,0,12.0,0.0,True
+C-DEL-R01,Captain,DEL,A320,True,1,12.0,0.0,True
+C-DEL-R02,Captain,DEL,A320,True,2,12.0,0.0,True
+F-DEL-01,First Officer,DEL,A320,False,0,12.0,0.0,True
+F-DEL-02,First Officer,DEL,A320,False,0,12.0,0.0,True
+F-DEL-R01,First Officer,DEL,A320,True,1,12.0,0.0,True
+F-DEL-R02,First Officer,DEL,A320,True,2,12.0,0.0,True
+C-BOM-01,Captain,BOM,A320,False,0,12.0,0.0,True
+C-BOM-02,Captain,BOM,A320,False,0,12.0,0.0,True
+C-BOM-R01,Captain,BOM,A320,True,1,12.0,0.0,True
+C-BOM-R02,Captain,BOM,A320,True,2,12.0,0.0,True
+F-BOM-01,First Officer,BOM,A320,False,0,12.0,0.0,True
+F-BOM-02,First Officer,BOM,A320,False,0,12.0,0.0,True
+F-BOM-R01,First Officer,BOM,A320,True,1,12.0,0.0,True
+F-BOM-R02,First Officer,BOM,A320,True,2,12.0,0.0,True
+C-BLR-01,Captain,BLR,A320,False,0,12.0,0.0,True
+C-BLR-02,Captain,BLR,A320,False,0,12.0,0.0,True
+C-BLR-R01,Captain,BLR,A320,True,1,12.0,0.0,True
+C-BLR-R02,Captain,BLR,A320,True,2,12.0,0.0,True
+F-BLR-01,First Officer,BLR,A320,False,0,12.0,0.0,True
+F-BLR-02,First Officer,BLR,A320,False,0,12.0,0.0,True
+F-BLR-R01,First Officer,BLR,A320,True,1,12.0,0.0,True
+F-BLR-R02,First Officer,BLR,A320,True,2,12.0,0.0,True
